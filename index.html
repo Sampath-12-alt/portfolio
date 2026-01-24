@@ -761,6 +761,7 @@
 
             .project-card, .project-card:nth-child(even) {
                 flex-direction: column !important;
+                gap: 1.5rem;
             }
 
             nav ul {
@@ -777,8 +778,44 @@
             }
 
             .project-image {
-                min-width: 100%;
+                min-width: 100% !important;
+                width: 100%;
                 height: 250px;
+            }
+
+            .project-info {
+                padding: 1.5rem !important;
+            }
+
+            .projects-grid {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .project-image {
+                height: 200px;
+            }
+
+            .project-info {
+                padding: 1rem !important;
+            }
+
+            .project-info h3 {
+                font-size: 1.3rem;
+            }
+
+            .project-info p {
+                font-size: 0.9rem;
+            }
+
+            .tech-tags {
+                gap: 0.5rem;
+            }
+
+            .tech-tag {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
             }
         }
     </style>
