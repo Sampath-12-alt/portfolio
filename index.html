@@ -172,7 +172,7 @@
         }
 
         section {
-            min-height: 100vh;
+            min-height: auto;
             padding: 6rem 2rem 4rem;
             opacity: 0;
             transform: translateY(50px);
@@ -182,6 +182,10 @@
         section.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        #work {
+            min-height: auto;
         }
 
         .container {
@@ -339,6 +343,7 @@
         .projects-grid {
             display: grid;
             gap: 4rem;
+            width: 100%;
         }
 
         .project-card {
@@ -762,6 +767,9 @@
             .project-card, .project-card:nth-child(even) {
                 flex-direction: column !important;
                 gap: 1.5rem;
+                opacity: 1 !important;
+                transform: none !important;
+                display: flex !important;
             }
 
             nav ul {
@@ -785,6 +793,7 @@
 
             .project-info {
                 padding: 1.5rem !important;
+                width: 100%;
             }
 
             .projects-grid {
@@ -793,6 +802,19 @@
         }
 
         @media (max-width: 480px) {
+            section {
+                padding: 3rem 1rem 2rem;
+            }
+
+            .section-header {
+                margin-bottom: 2rem !important;
+            }
+
+            .section-title {
+                font-size: 1.8rem !important;
+                margin-bottom: 0.5rem;
+            }
+
             .project-image {
                 height: 200px;
             }
