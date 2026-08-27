@@ -1,5 +1,11 @@
-# GitHub Linguist language detection rules
-docs/* linguist-documentation
-*.md linguist-documentation
+# Explicitly declare TypeScript for app code
+*.ts linguist-language=TypeScript
+*.tsx linguist-language=TypeScript
+
+# Exclude static assets, JSON, SVG, lockfiles, and docs from language statistics
+*.svg linguist-vendored
+*.json linguist-vendored
+package-lock.json linguist-generated
 *.png linguist-documentation
-public/* linguist-documentation
+docs/** linguist-documentation
+public/** linguist-vendored
