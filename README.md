@@ -1,58 +1,36 @@
-# Sampath Chiluka - Portfolio
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-A modern, responsive portfolio website showcasing my projects, skills, and experience in full-stack development and machine learning.
+## Getting Started
 
-## Features
+First, run the development server:
 
-- 🎨 Modern dark theme UI with smooth animations
-- 📱 Fully responsive design
-- 🔗 Project showcases with live demos and GitHub links
-- 💼 Skills and experience section
-- 📧 Contact form with EmailJS integration
-- 🗺️ Smooth scrolling navigation
-
-## Tech Stack
-
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Email Service**: EmailJS
-- **Hosting**: Netlify
-
-## Deployment
-
-Deployed on Netlify at: [Your Netlify URL]
-
-### Local Development
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/Sampath-12-alt/portfolio.git
-cd portfolio
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-2. Open `first.html` in your browser or use a local server:
-```bash
-# Using Python
-python -m http.server 8000
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-# Using Node.js (http-server)
-npx http-server
-```
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-3. Visit `http://localhost:8000` (or the port shown)
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Projects Featured
+## Learn More
 
-- **CropConnect** - Farmer-to-Buyer Trading Platform
-- **Wanderlust** - Property Listings Platform
-- **Emotion Recognition System** - EEG Signal Processing
-- **House Price Prediction** - ML Model Deployment
+To learn more about Next.js, take a look at the following resources:
 
-## Contact
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-Email: sampathchiluka046@gmail.com
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-GitHub: [@Sampath-12-alt](https://github.com/Sampath-12-alt)
+## Deploy on Vercel
 
----
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-© 2025 Sampath Chiluka. All rights reserved.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
