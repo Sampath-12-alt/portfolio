@@ -1,0 +1,5 @@
+# GitHub Linguist language detection rules
+docs/* linguist-documentation
+*.md linguist-documentation
+*.png linguist-documentation
+public/* linguist-documentation
