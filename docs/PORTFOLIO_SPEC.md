@@ -90,10 +90,7 @@ Every project featured in the portfolio must belong to one of these classificati
    * *Flight AI Agent* (Completed)
    * *Multimodal Phishing Detection* (Completed)
    * *Crop Connect* (Completed)
-3. **Current Projects (Priority 3 - Under Development):**
-   * *CommentDM* (Currently Building)
-   * *Webhook Translator* (Currently Building)
-4. **Supporting Project (Priority 4):**
+3. **Supporting Project (Priority 3):**
    * *Wanderlust* (Completed - Forked project)
 
 ### Core Rules

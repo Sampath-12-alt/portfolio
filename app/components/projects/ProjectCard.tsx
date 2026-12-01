@@ -1,79 +1,93 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { ProjectEntry } from '../../../data/portfolio';
-import { motionTokens } from '../motion/motionTokens';
 
 interface ProjectCardProps {
   project: ProjectEntry;
+  index?: number;
 }
 
-export const ProjectCard = ({ project }: ProjectCardProps) => {
-  const projectTitle = project.name;
-  const shouldReduceMotion = useReducedMotion();
+export const ProjectCard = ({ project, index = 4 }: ProjectCardProps) => {
+  const formattedIndex = String(index + 1).padStart(2, '0');
 
   return (
-    <motion.div
-      whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-      transition={{ duration: motionTokens.duration.fast, ease: motionTokens.ease.standard }}
-    >
-      <Card variant="default" className="flex h-full flex-col p-5 sm:p-6">
-        {project.status === 'building' && (
-          <motion.div
-            animate={shouldReduceMotion ? undefined : { opacity: [0.8, 1, 0.8] }}
-            transition={{ duration: 2.8, ease: 'easeInOut', repeat: Infinity }}
-            className="mb-4 inline-flex items-center gap-2 self-start rounded-sm border border-[var(--primary)] bg-[var(--primary-light)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--primary)]"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-            Currently Building
-          </motion.div>
-        )}
-
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h4 className="text-xl font-bold text-[var(--foreground)] leading-tight break-words">
-              {projectTitle}
-            </h4>
-          </div>
+    <article className="py-7 border-b border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+      <div className="lg:col-span-4">
+        <div className="flex items-center gap-2.5 mb-1.5">
+          <span className="font-technical text-xs text-[var(--subtle)]">
+            {formattedIndex}
+          </span>
+          <span className="font-technical text-xs text-[var(--muted)]">
+            {project.role}
+          </span>
         </div>
+        <h4 className="text-xl font-semibold text-[var(--foreground)]">
+          {project.name}
+        </h4>
+      </div>
 
-        <p className="mb-5 text-body leading-relaxed text-[var(--muted)]">
+      <div className="lg:col-span-5">
+        <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed mb-4">
           {project.description}
         </p>
-
-        <div className="mt-auto flex flex-wrap gap-2">
-          {project.technologies.map((technology, index) => (
-            <Badge key={`${project.name}-${technology}-${index}`} variant={index % 2 === 0 ? 'teal' : 'coral'}>
-              {technology}
-            </Badge>
+        <div className="flex flex-wrap gap-1.5">
+          {project.technologies.map((tech) => (
+            <Badge key={`${project.name}-${tech}`}>{tech}</Badge>
           ))}
         </div>
+      </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
+      <div className="lg:col-span-3 flex flex-wrap lg:justify-end items-center gap-5 pt-1">
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+        >
+          <span>GitHub</span>
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+
+        {project.liveUrl && (
           <a
-            href={project.githubUrl}
+            href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center text-sm font-bold uppercase tracking-[0.12em] text-[var(--foreground)] underline-offset-4 transition-transform duration-200 hover:translate-x-0.5 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
           >
-            GitHub
-          </a>
-
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-sm font-bold uppercase tracking-[0.12em] text-[var(--foreground)] underline-offset-4 transition-transform duration-200 hover:translate-x-0.5 hover:underline"
+            <span>Live Demo</span>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              Live Demo
-            </a>
-          )}
-        </div>
-      </Card>
-    </motion.div>
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        )}
+      </div>
+    </article>
   );
 };

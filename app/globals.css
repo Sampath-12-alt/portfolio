@@ -1,71 +1,53 @@
 @import "tailwindcss";
 
-/* 1. CSS variables */
 :root {
-  /* Colors */
-  --background: #fbf9e8;
-  --foreground: #263548;
-  --primary: #36a7a0;
-  --secondary: #ff5b5f;
+  /* Restrained editorial palette: warm archival neutrals + single mineral teal accent */
+  --background: #f7f6f2;
+  --surface: #efece6;
   --card: #ffffff;
-  --muted: #687383;
-  --border: #d9dde0;
-  --primary-light: #e4f4f1;
-  --secondary-light: #fff0ed;
-  --shadow-color: #263548;
+  --foreground: #141619;
+  --muted: #565b64;
+  --subtle: #787d87;
+  --border: #e2dfd7;
+  --border-strong: #c8c4b9;
 
-  /* Shadow System (Hard physical shadows) */
-  --shadow-sm: 3px 3px 0 var(--shadow-color);
-  --shadow-md: 5px 5px 0 var(--shadow-color);
-  --shadow-lg: 7px 7px 0 var(--shadow-color);
+  --accent: #1f5e5b;
+  --accent-hover: #174947;
+  --accent-soft: #e6efee;
+  --error: #b43c38;
 
-  /* Border System */
-  --border-width: 1px;
-  --border-color: #d9dde0;
+  /* Compatibility aliases for shared tokens */
+  --primary: var(--accent);
+  --primary-light: var(--accent-soft);
 
-  /* Radius System */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-
-  /* Typography Scale (Desktop) */
-  --font-size-hero: 4.5rem;
-  --font-size-section: 2.75rem;
-  --font-size-subheading: 1.25rem;
-  --font-size-card-title: 1.5rem;
-  --font-size-body: 1rem;
-  --font-size-label: 0.875rem;
-  --font-size-meta: 0.75rem;
-
-  /* Line Heights */
-  --line-height-tight: 1.1;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.7;
-
-  /* Section Spacing */
-  --section-padding-desktop: 120px;
-  --section-padding-tablet: 90px;
-  --section-padding-mobile: 70px;
+  /* Crisp architectural radii */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
+  --color-surface: var(--surface);
   --color-card: var(--card);
+  --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-border: var(--border);
-  --color-primary-light: var(--primary-light);
-  --color-secondary-light: var(--secondary-light);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--accent);
+  --color-primary-light: var(--accent-soft);
 
-  --font-sans: var(--font-outfit), Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* 2. Base/reset styles */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,165 +63,68 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
   padding: 0;
-  line-height: var(--line-height-normal);
+  line-height: 1.6;
   font-weight: 400;
 }
 
-/* 3. Typography defaults */
 h1, h2, h3, h4, h5, h6 {
   color: var(--foreground);
-  font-weight: 800;
-  line-height: var(--line-height-tight);
-}
-
-p {
-  color: var(--muted);
-}
-
-/* Typography Classes */
-.text-hero {
-  font-size: var(--font-size-hero);
-  font-weight: 900;
-  line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
 }
 
-.text-section {
-  font-size: var(--font-size-section);
-  font-weight: 800;
-  line-height: var(--line-height-tight);
-  letter-spacing: -0.01em;
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
-.text-subheading {
-  font-size: var(--font-size-subheading);
-  font-weight: 500;
-  color: var(--muted);
-  line-height: var(--line-height-relaxed);
+.font-technical {
+  font-family: var(--font-mono);
 }
 
-.text-card-title {
-  font-size: var(--font-size-card-title);
-  font-weight: 700;
-  line-height: var(--line-height-tight);
-}
-
-.text-body {
-  font-size: var(--font-size-body);
-  font-weight: 400;
-  line-height: var(--line-height-normal);
-}
-
-.text-label {
-  font-size: var(--font-size-label);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--primary);
-}
-
-.text-meta {
-  font-size: var(--font-size-meta);
-  font-weight: 500;
-  color: var(--muted);
-}
-
-/* 4. Container utilities */
 .container {
   width: 100%;
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .container {
     padding-left: 32px;
     padding-right: 32px;
   }
 }
 
-/* 5. Section spacing utilities */
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
 .section {
-  padding-top: var(--section-padding-mobile);
-  padding-bottom: var(--section-padding-mobile);
+  padding-top: 72px;
+  padding-bottom: 72px;
 }
 
 @media (min-width: 768px) {
   .section {
-    padding-top: var(--section-padding-tablet);
-    padding-bottom: var(--section-padding-tablet);
+    padding-top: 96px;
+    padding-bottom: 96px;
   }
 }
 
 @media (min-width: 1024px) {
   .section {
-    padding-top: var(--section-padding-desktop);
-    padding-bottom: var(--section-padding-desktop);
-  }
-}
-
-/* 6. Reusable shadow/border utilities */
-.hard-shadow-sm {
-  box-shadow: var(--shadow-sm);
-}
-
-.hard-shadow-md {
-  box-shadow: var(--shadow-md);
-}
-
-.hard-shadow-lg {
-  box-shadow: var(--shadow-lg);
-}
-
-.portfolio-border {
-  border: var(--border-width) solid var(--border-color);
-}
-
-.portfolio-radius-sm {
-  border-radius: var(--radius-sm);
-}
-
-.portfolio-radius-md {
-  border-radius: var(--radius-md);
-}
-
-.portfolio-radius-lg {
-  border-radius: var(--radius-lg);
-}
-
-/* 7. Responsive adjustments */
-@media (max-width: 1024px) {
-  :root {
-    --font-size-hero: 3.5rem;
-    --font-size-section: 2.25rem;
-  }
-}
-
-@media (max-width: 768px) {
-  :root {
-    --font-size-hero: 2.9rem;
-    --font-size-section: 1.75rem;
-    --font-size-subheading: 1.125rem;
-    --font-size-card-title: 1.25rem;
-  }
-
-  .container {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  .section {
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-top: 120px;
+    padding-bottom: 120px;
   }
 }

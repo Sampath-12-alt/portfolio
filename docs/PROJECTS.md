@@ -88,46 +88,7 @@ This document catalogs the complete project inventory for Sampath's portfolio. A
 
 ---
 
-## 3. Current Projects (Under Construction)
-
-### CommentDM
-* **GitHub Repository:** [https://github.com/Sampath-12-alt/CommentDM](https://github.com/Sampath-12-alt/CommentDM)
-* **Status:** Currently Building
-* **Priority:** Current Project
-* **Portfolio Positioning:** An Instagram comment-to-DM automation platform currently under development, using Meta webhooks and API integrations to trigger configurable automated responses.
-* **Core Technical Areas:**
-  * Meta Graph API integrations
-  * Webhook listener and payload parsing for real-time triggers
-  * Keyword-triggered marketing automation flow
-  * Per-reel customization rules
-  * Automated direct messaging (DMs) and public replies
-* **Technology Stack:**
-  * Backend: NestJS
-  * Frontend: Next.js
-  * Infrastructure: Railway, Vercel
-
-### Webhook Translator
-* **GitHub Repository:** [https://github.com/Sampath-12-alt/webhook-translator](https://github.com/Sampath-12-alt/webhook-translator)
-* **Status:** Currently Building
-* **Priority:** Current Project
-* **Portfolio Positioning:** An asynchronous webhook translation middleware currently under construction for receiving, transforming, and reliably delivering webhook payloads between systems.
-* **Core Technical Areas:**
-  * Webhook receiver endpoints
-  * Route routing/rules configuration
-  * Outbound request delivery queue
-  * Payload transformation templates
-  * Retry queues & backoff mechanisms
-* **Technology Stack:**
-  * Language/Framework: TODO
-  * Databases/Middleware: Redis (Asynchronous queue processing)
-  * Deployment: TODO
-
-> [!NOTE]
-> Since the GitHub repository is currently private or inaccessible, details marked with TODO represent unverified fields. These must be updated only upon confirmation.
-
----
-
-## 4. Supporting Project
+## 3. Supporting Project
 
 ### Wanderlust
 * **GitHub Repository:** [https://github.com/Sampath-12-alt/wanderlust](https://github.com/Sampath-12-alt/wanderlust)

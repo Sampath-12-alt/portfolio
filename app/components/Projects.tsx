@@ -11,66 +11,48 @@ import { motionTokens } from './motion/motionTokens';
 
 export const Projects = () => {
   const shouldReduceMotion = useReducedMotion();
-  const featuredProject = projects.find((project) => project.featured) ?? projects[0];
-  const secondaryProjects = projects.filter((project) => !project.featured);
+
+  const primaryProjects = projects.filter(
+    (project) => project.priority === 'featured' || project.priority === 'major'
+  );
+  const supportingProjects = projects.filter(
+    (project) => project.priority !== 'featured' && project.priority !== 'major'
+  );
 
   return (
-    <section id="projects" className="section bg-[var(--background)]">
+    <section id="projects" className="section border-b border-[var(--border)]">
       <Container>
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard }}
         >
-          <SectionHeading title="My Projects" subtitle="Things I've built." align="center" />
+          <SectionHeading
+            index="01 / Selected Work"
+            title="Selected Projects"
+            subtitle="Production-oriented AI systems, backend pipelines, and full-stack applications."
+          />
         </motion.div>
 
-        {featuredProject ? (
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard, delay: 0.08 }}
-            className="mt-10 md:mt-12"
-          >
-            <FeaturedProject project={featuredProject} />
-          </motion.div>
-        ) : (
-          <div className="mt-10 rounded-md border border-[var(--border)] bg-[var(--card)] p-6 text-body text-muted">
-            Project data will be added after a verified project is selected.
-          </div>
-        )}
+        <div>
+          {primaryProjects.map((project, index) => (
+            <FeaturedProject key={project.name} project={project} index={index} />
+          ))}
+        </div>
 
-        {secondaryProjects.length > 0 && (
-          <div className="mt-14 md:mt-16">
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard, delay: 0.1 }}
-              className="mb-6 text-center md:text-left"
-            >
-              <h3 className="text-lg font-bold uppercase tracking-[0.14em] text-[var(--foreground)] md:text-xl">
-                Other Noteworthy Projects
-              </h3>
-            </motion.div>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {secondaryProjects.map((project, index) => (
-                <motion.div
+        {supportingProjects.length > 0 && (
+          <div className="pt-12 md:pt-14">
+            <h3 className="font-technical text-xs uppercase tracking-[0.14em] text-[var(--subtle)] mb-2">
+              Supporting &amp; Adapted Work
+            </h3>
+            <div>
+              {supportingProjects.map((project, index) => (
+                <ProjectCard
                   key={project.name}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: motionTokens.duration.normal,
-                    ease: motionTokens.ease.standard,
-                    delay: 0.12 + index * 0.05,
-                  }}
-                >
-                  <ProjectCard project={project} />
-                </motion.div>
+                  project={project}
+                  index={primaryProjects.length + index}
+                />
               ))}
             </div>
           </div>

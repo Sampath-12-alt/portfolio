@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: 'primary' | 'secondary' | 'ghost';
   href?: string;
   target?: string;
   rel?: string;
@@ -19,20 +19,29 @@ export const Button = ({
   children,
   ...props
 }: ButtonProps) => {
-  const baseClasses = "inline-flex items-center justify-center px-5 py-3 sm:px-6 sm:py-3 text-[11px] sm:text-sm font-bold tracking-[0.12em] transition-all active:translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground portfolio-radius-md";
+  const baseClasses =
+    'inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-[4px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] cursor-pointer';
 
   const variants = {
-    primary: "bg-[var(--primary)] text-card portfolio-border hard-shadow-sm hover:hard-shadow-md hover:-translate-y-1",
-    secondary: "bg-[var(--secondary)] text-card portfolio-border hard-shadow-sm hover:hard-shadow-md hover:-translate-y-1",
-    outline: "bg-transparent text-[var(--primary)] border-2 border-[var(--primary)] hover:bg-[var(--primary-light)]"
+    primary:
+      'bg-[var(--foreground)] text-[var(--card)] hover:bg-[var(--accent)] border border-transparent',
+    secondary:
+      'bg-transparent text-[var(--foreground)] border border-[var(--border-strong)] hover:border-[var(--foreground)] hover:bg-[var(--card)]',
+    ghost:
+      'bg-transparent text-[var(--muted)] hover:text-[var(--foreground)] px-0 py-1',
   };
 
   const combinedClasses = `${baseClasses} ${variants[variant]} ${className}`;
 
   if (href) {
-    if (target) {
+    if (target || href.startsWith('http') || href.startsWith('mailto:')) {
       return (
-        <a href={href} target={target} rel={rel || "noopener noreferrer"} className={combinedClasses}>
+        <a
+          href={href}
+          target={target}
+          rel={target === '_blank' ? rel || 'noopener noreferrer' : rel}
+          className={combinedClasses}
+        >
           {children}
         </a>
       );

@@ -1,5 +1,12 @@
-export const resumeUrl = 'https://drive.google.com/file/d/1ot44w9SPqa9tgad9MjdmteCpUW05MBy6/view?usp=sharing';
+export const profile = {
+  name: 'Sampath',
+  email: 'sampathchiluka046@gmail.com',
+  githubUrl: 'https://github.com/Sampath-12-alt',
+  linkedinUrl: 'https://www.linkedin.com/in/sampath-chiluka-67019037a/',
+};
 
+export const resumeUrl =
+  'https://drive.google.com/file/d/1ot44w9SPqa9tgad9MjdmteCpUW05MBy6/view?usp=sharing';
 
 export interface EducationEntry {
   degree: string;
@@ -22,7 +29,7 @@ export const education: EducationEntry[] = [
     institution: 'National Institute of Technology Patna',
     location: 'Patna, India',
     startYear: '2022',
-    endYear: '2026 ',
+    endYear: '2026',
     details: 'CGPA: 7.25/10.0',
   },
 ];
@@ -71,6 +78,7 @@ export type ProjectPriority = 'featured' | 'major' | 'supporting' | 'current';
 
 export interface ProjectEntry {
   name: string;
+  role: string;
   description: string;
   status: ProjectStatus;
   priority: ProjectPriority;
@@ -83,6 +91,7 @@ export interface ProjectEntry {
 export const projects: ProjectEntry[] = [
   {
     name: 'DocuLens AI',
+    role: 'Full-Stack & AI Architecture',
     description:
       'An AI-powered document intelligence platform that combines hybrid retrieval, vector search, reranking, and multiple LLM providers to answer questions over uploaded documents with page-level citations.',
     status: 'completed',
@@ -93,6 +102,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: 'Flight AI Agent',
+    role: 'Backend & Agentic Systems',
     description:
       'An agentic flight support system that combines LangGraph orchestration, RAG, LLM-based intent detection, flight search, policy retrieval, fee calculation, and booking workflows.',
     status: 'completed',
@@ -102,6 +112,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: 'Multimodal Phishing Detection',
+    role: 'ML & Cybersecurity Pipeline',
     description:
       'A multimodal cybersecurity pipeline that combines webpage HTML, OCR-extracted image text, and RoBERTa embeddings to classify phishing and legitimate websites.',
     status: 'completed',
@@ -111,6 +122,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: 'Crop Connect',
+    role: 'Full-Stack Web Engineering',
     description:
       'A full-stack web application connecting farmers directly with buyers to facilitate transparent crop trade and location-based matching.',
     status: 'completed',
@@ -121,6 +133,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: 'Wanderlust',
+    role: 'Full-Stack Adaptation (Forked)',
     description:
       'A forked full-stack property listing application demonstrating Node.js, Express, MongoDB, authentication, image uploads, and location-based features.',
     status: 'completed',
@@ -128,24 +141,6 @@ export const projects: ProjectEntry[] = [
     githubUrl: 'https://github.com/Sampath-12-alt/wanderlust',
     liveUrl: 'https://wanderlust-joje.onrender.com',
     technologies: ['Node.js', 'Express.js', 'MongoDB', 'EJS', 'Cloudinary', 'Passport.js'],
-  },
-  {
-    name: 'CommentDM',
-    description:
-      'An Instagram comment-to-DM automation platform currently under development, using Meta webhooks and API integrations to trigger configurable automated responses.',
-    status: 'building',
-    priority: 'current',
-    githubUrl: 'https://github.com/Sampath-12-alt/CommentDM',
-    technologies: ['NestJS', 'Next.js', 'Meta Graph API', 'Webhooks', 'Railway', 'Vercel'],
-  },
-  {
-    name: 'Webhook Translator',
-    description:
-      'An asynchronous webhook translation middleware currently under construction for receiving, transforming, and reliably delivering webhook payloads between systems.',
-    status: 'building',
-    priority: 'current',
-    githubUrl: 'https://github.com/Sampath-12-alt/webhook-translator',
-    technologies: ['Redis', 'Webhooks'],
   },
 ];
 

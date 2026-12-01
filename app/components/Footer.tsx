@@ -1,96 +1,80 @@
-'use client';
-
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Container } from './ui/Container';
-import { motionTokens } from './motion/motionTokens';
+import { profile, resumeUrl } from '../../data/portfolio';
 
-const footerLinks = [
+const footerNavLinks = [
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Expertise', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const Footer = () => {
-  const shouldReduceMotion = useReducedMotion();
   const year = new Date().getFullYear();
 
   return (
-    <motion.footer
-      initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard }}
-      className="border-t border-[var(--border)] bg-[var(--background)]"
-    >
-      <Container className="py-8 md:py-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard, delay: 0.05 }}
-            className="space-y-3"
-          >
-            <p className="text-xl font-black tracking-[-0.03em] text-[var(--foreground)]">Sampath</p>
-            <p className="text-body text-[var(--muted)]">
-              Built with Next.js / React / TypeScript
-            </p>
-          </motion.div>
+    <footer className="border-t border-[var(--border)] bg-[var(--background)]">
+      <Container className="py-10 md:py-12">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-base font-semibold tracking-[-0.02em] text-[var(--foreground)]">
+              {profile.name}
+            </span>
+            <span className="font-technical text-xs text-[var(--subtle)]">
+              Software Engineer · Built with Next.js &amp; TypeScript
+            </span>
+          </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-3 md:gap-5">
-            {footerLinks.map(({ label, href }, index) => (
-              <motion.a
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+            {footerNavLinks.map(({ label, href }) => (
+              <a
                 key={label}
                 href={href}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: motionTokens.duration.normal,
-                  ease: motionTokens.ease.standard,
-                  delay: 0.08 + index * 0.03,
-                }}
-                whileHover={shouldReduceMotion ? undefined : { y: -1 }}
-                className="text-sm font-medium text-[var(--muted)] transition-colors duration-200 hover:text-[var(--primary)]"
+                className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
               >
                 {label}
-              </motion.a>
+              </a>
             ))}
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border)] pt-5 md:flex-row md:items-center md:justify-between">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard, delay: 0.12 }}
-            className="flex flex-wrap items-center gap-4 text-sm text-[var(--muted)]"
-          >
+        <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[var(--subtle)]">
+          <p>© {year} {profile.name}. All rights reserved.</p>
+
+          <div className="flex flex-wrap items-center gap-5">
             <a
-              href="https://github.com/Sampath-12-alt"
+              href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-200 hover:text-[var(--primary)]"
+              className="hover:text-[var(--foreground)] transition-colors"
             >
               GitHub
             </a>
-          </motion.div>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: motionTokens.distance.small }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard, delay: 0.14 }}
-            className="text-sm text-[var(--muted)]"
-          >
-            © {year} Sampath. All rights reserved.
-          </motion.p>
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--foreground)] transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--foreground)] transition-colors"
+            >
+              Resume
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="hover:text-[var(--foreground)] transition-colors"
+            >
+              {profile.email}
+            </a>
+          </div>
         </div>
       </Container>
-    </motion.footer>
+    </footer>
   );
 };

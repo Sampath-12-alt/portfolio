@@ -1,110 +1,26 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { profile, resumeUrl } from '../../data/portfolio';
 import { motionTokens } from './motion/motionTokens';
-import { resumeUrl } from '../../data/portfolio';
 
 const navLinks = [
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Expertise', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
-/* ── Inline SVG logo matching the reference's geometric wing/V mark ── */
-const Logo = () => (
-  <Link href="/" aria-label="Home" className="flex items-center">
-    <svg
-      width="40"
-      height="36"
-      viewBox="0 0 40 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Left wing */}
-      <path
-        d="M2 2L14 28L20 18"
-        stroke="var(--primary)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      {/* Right wing */}
-      <path
-        d="M38 2L26 28L20 18"
-        stroke="var(--primary)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      {/* Center diamond */}
-      <path
-        d="M20 8L23 14L20 18L17 14Z"
-        fill="var(--primary)"
-      />
-    </svg>
-  </Link>
-);
-
-/* ── Moon icon for the theme toggle ── */
-const MoonIcon = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-  </svg>
-);
-
-/* ── Hamburger / Close icon for mobile ── */
-const MenuIcon = ({ isOpen }: { isOpen: boolean }) => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {isOpen ? (
-      <>
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
-      </>
-    ) : (
-      <>
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
-      </>
-    )}
-  </svg>
-);
-
 export const Navbar = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+      setScrolled(window.scrollY > 16);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
@@ -129,184 +45,195 @@ export const Navbar = () => {
         }
       },
       {
-        threshold: [0.2, 0.4, 0.6],
-        rootMargin: '-10% 0px -40% 0px',
+        threshold: [0.15, 0.35, 0.6],
+        rootMargin: '-12% 0px -45% 0px',
       }
     );
 
     elements.forEach((element) => observer.observe(element));
-
     return () => observer.disconnect();
   }, []);
 
-  /* Lock body scroll when mobile menu is open */
   useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
+
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
-
-  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <>
       <motion.header
-        initial={{ y: -12, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+        animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
         transition={{ duration: motionTokens.duration.normal, ease: motionTokens.ease.standard }}
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-        style={{
-          backgroundColor: scrolled
-            ? 'rgba(38, 53, 72, 0.95)'
-            : 'rgba(38, 53, 72, 0.90)',
-          backdropFilter: scrolled ? 'blur(12px)' : 'blur(4px)',
-        }}
+        className={`fixed top-0 left-0 right-0 z-50 bg-[var(--background)] transition-colors duration-200 ${
+          scrolled ? 'border-b border-[var(--border)]' : 'border-b border-transparent'
+        }`}
       >
         <nav
           className="container flex items-center justify-between h-16 md:h-[72px]"
           aria-label="Main navigation"
         >
-          {/* Logo */}
-          <Logo />
+          <a
+            href="#home"
+            className="inline-flex items-baseline gap-2 text-base font-semibold tracking-[-0.02em] text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>{profile.name}</span>
+            <span className="hidden sm:inline font-technical text-[11px] font-normal text-[var(--subtle)]">
+              / SWE
+            </span>
+          </a>
 
-          {/* Desktop navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map(({ label, href }) => {
               const sectionId = href.replace('#', '');
               const isActive = activeSection === sectionId;
 
               return (
-                <motion.a
+                <a
                   key={label}
                   href={href}
-                  whileHover={{ y: -1 }}
-                  transition={{ duration: motionTokens.duration.fast, ease: motionTokens.ease.standard }}
-                  className="relative text-sm font-medium transition-colors duration-200"
-                  style={{ color: isActive ? 'var(--primary)' : '#e8eaed' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = isActive ? 'var(--primary)' : '#e8eaed')}
+                  className={`relative py-1 text-sm font-medium transition-colors duration-150 ${
+                    isActive
+                      ? 'text-[var(--foreground)]'
+                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                  }`}
                 >
+                  {label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-indicator"
-                      className="absolute left-0 right-0 -bottom-2 h-px bg-[var(--primary)]"
-                      transition={{ duration: motionTokens.duration.fast, ease: motionTokens.ease.standard }}
+                      layoutId="nav-active-underline"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[var(--accent)]"
+                      transition={{ duration: 0.2, ease: motionTokens.ease.standard }}
                     />
                   )}
-                  {label}
-                </motion.a>
+                </a>
               );
             })}
 
-            {/* Theme toggle */}
-            <button
-              type="button"
-              aria-label="Toggle theme"
-              className="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
-              style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#e8eaed' }}
-            >
-              <MoonIcon />
-            </button>
-
-            {/* Resume button */}
             <a
               href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-5 py-2 text-sm font-semibold transition-all duration-200"
-              style={{
-                color: 'var(--primary)',
-                border: '1px solid var(--primary)',
-                borderRadius: 'var(--radius-sm)',
-              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium text-[var(--foreground)] border border-[var(--border-strong)] rounded-[4px] hover:border-[var(--foreground)] hover:bg-[var(--card)] transition-colors duration-150"
             >
-              Resume
+              <span>Resume</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
             </a>
           </div>
 
-          {/* Mobile menu button */}
           <button
             type="button"
-            className="lg:hidden w-10 h-10 flex items-center justify-center transition-colors duration-200"
-            style={{ color: '#e8eaed' }}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 text-[var(--foreground)]"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            <MenuIcon isOpen={mobileMenuOpen} />
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {mobileMenuOpen ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="4" y1="8" x2="20" y2="8" />
+                  <line x1="4" y1="16" x2="20" y2="16" />
+                </>
+              )}
+            </svg>
           </button>
         </nav>
       </motion.header>
 
-      {/* Mobile menu overlay - rendered outside header to avoid z-index stacking issues */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-[60] overflow-y-auto"
-          style={{
-            backgroundColor: '#263548',
-            paddingTop: '64px',
-          }}
+          className="md:hidden fixed inset-0 z-40 bg-[var(--background)] pt-20 px-6 pb-10 flex flex-col justify-between"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          {/* Close button at the top */}
-          <div className="fixed top-0 left-0 right-0 z-[70] h-16 flex items-center justify-between px-6"
-               style={{ backgroundColor: '#263548' }}>
-            <Logo />
-            <button
-              type="button"
-              className="w-10 h-10 flex items-center justify-center"
-              style={{ color: '#e8eaed' }}
-              onClick={closeMobileMenu}
-              aria-label="Close menu"
-            >
-              <MenuIcon isOpen={true} />
-            </button>
-          </div>
-
-          <div className="flex flex-col items-center gap-8 pt-12 pb-24">
-            {navLinks.map(({ label, href }) => (
+          <div className="flex flex-col divide-y divide-[var(--border)] border-t border-b border-[var(--border)] mt-4">
+            {navLinks.map(({ label, href }, idx) => (
               <a
                 key={label}
                 href={href}
-                onClick={closeMobileMenu}
-                className="text-2xl font-bold transition-colors duration-200"
-                style={{ color: '#e8eaed' }}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-baseline justify-between py-5 text-2xl font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
               >
-                {label}
+                <span>{label}</span>
+                <span className="font-technical text-xs text-[var(--subtle)]">
+                  0{idx + 1}
+                </span>
               </a>
             ))}
+          </div>
 
-            {/* Theme toggle (mobile) */}
-            <button
-              type="button"
-              aria-label="Toggle theme"
-              className="w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-200"
-              style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#e8eaed' }}
-            >
-              <MoonIcon />
-            </button>
-
-            {/* Resume (mobile) */}
+          <div className="flex flex-col gap-4">
             <a
               href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={closeMobileMenu}
-              className="inline-flex items-center px-8 py-3 text-base font-semibold transition-all duration-200"
-              style={{
-                color: 'var(--primary)',
-                border: '1px solid var(--primary)',
-                borderRadius: 'var(--radius-sm)',
-              }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center gap-2 w-full py-3 text-sm font-medium bg-[var(--foreground)] text-[var(--card)] rounded-[4px]"
             >
-              Resume
+              <span>View Resume</span>
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="text-center font-technical text-xs text-[var(--muted)]"
+            >
+              {profile.email}
             </a>
           </div>
         </div>
